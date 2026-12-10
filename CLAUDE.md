@@ -201,7 +201,7 @@ Python 3.12 + pygame-ce 2.5.8 arcade shooter, everything in `main.py`. Started 2
   reload, drive); the AI jet gets 1.0. Launcher wins are recorded for player 1.
   The duel now has the level strip (N / P / click / tap): `current_level` sets the duel's missiles, drones, biome
   and jet colour (replaces the fixed DUEL_LEVEL 30).
-- **Campaign as the launchers** (user, 2026-10-03: "please do that, do not ask again"): the same side switch covers
+- **Campaign as the launchers** (user, 2026-10-03: "please do that, do not ask again"; since 10-Dec-2026 global CLAUDE.md Rules 6-7 apply: extras not asked wait for "yes N", personal data/system changes always need a yes): the same side switch covers
   the campaign (`ai_jet()` in CAMPAIGN; 4 / touch SWAP mid-game restarts the level on the other side). The AI flies the
   jet (attack dives at the nearest ground target, `ai_jet_brain` also fires its ordnance). You drive the truck marked
   YOU (`cmd["sel"]`, TAB / E / pad Square or R1 / touch NEXT = next truck; arrows / A D / stick / touch < >) and fire
