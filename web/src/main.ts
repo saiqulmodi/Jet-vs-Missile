@@ -1,4 +1,5 @@
 // Fighter - web 3D. Game loop: fixed 60 Hz physics step + one render per display frame.
+import { audioBus } from './audio/AudioBus';
 import './style.css';
 import { ACESFilmicToneMapping, Color, DirectionalLight, HemisphereLight, Quaternion, Scene, SRGBColorSpace, Vector2, Vector3, WebGLRenderer } from 'three';
 import { JetModel } from './flight/JetModel';
@@ -314,6 +315,18 @@ const camGoal = new Vector3();
 let camAngle = 0;
 
 const downScreen = document.getElementById('down') as HTMLDivElement;
+// the mute button, on the home screen and in flight
+const muteBtn = document.getElementById('mute-btn') as HTMLButtonElement;
+const paintMute = (): void => {
+  muteBtn.textContent = audioBus.muted ? '\u{1F507}' : '\u{1F50A}';
+  muteBtn.setAttribute('aria-pressed', String(audioBus.muted));
+};
+paintMute();
+muteBtn.addEventListener('click', () => {
+  audioBus.setMuted(!audioBus.muted);
+  paintMute();
+  muteBtn.blur(); // Space is the afterburner, it must not press this button again
+});
 const downTitle = document.getElementById('down-title') as HTMLDivElement;
 const downHint = document.getElementById('down-hint') as HTMLDivElement;
 const fpsNode = document.getElementById('fps') as HTMLDivElement;

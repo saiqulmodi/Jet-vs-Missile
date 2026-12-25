@@ -35,12 +35,16 @@
     '.ms-coach .ok{display:inline-block;margin-left:10px;padding:2px 10px;border-radius:999px;background:#ffd166;color:#06142a;font-weight:700}' +
     '.touch-btn.ms-hi,.stick-base.ms-hi{box-shadow:0 0 0 4px #ffd166}' +
     '#fps{display:none}' +
-    '.ms-chip{position:fixed;left:50%;top:calc(6px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;pointer-events:none;' +
+    '.ms-chip{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:30;pointer-events:none;' +
     'background:rgba(2,8,20,.7);border:1px solid rgba(255,209,102,.6);border-radius:999px;padding:3px 12px;color:#ffd166;' +
     'font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:none}' +
-    '.ms-coach{position:fixed;left:50%;top:calc(40px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:31;' +
+    '.ms-coach{position:fixed;left:50%;top:calc(122px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:31;' +
     'width:max-content;max-width:min(560px,calc(100% - 32px));box-sizing:border-box;background:rgba(2,8,20,.86);border:1px solid rgba(120,190,255,.5);' +
     'border-radius:12px;padding:8px 14px;color:#e6f1ff;font:500 15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;display:none}' +
+    '@media (max-width:640px) and (orientation:portrait){.ms-chip{top:58px;left:calc(50% - 14px);padding:2px 10px}.ms-coach{top:204px;width:calc(100% - 20px)}}' +
+    // while a pilot comes down: the hint goes under the crash caption, the counter makes way for it
+    '@media (max-width:640px){.caption h2{font-size:17px!important}#down:not([style*="none"])~.ms-coach{top:262px}}@media (min-width:641px){#down:not([style*="none"])~.ms-chip{display:none!important}#down:not([style*="none"])~.ms-coach{top:142px}}' +
+    '#help .ms-pages{display:block;margin:10px auto 0;min-height:44px}' +
     '.ms-coach.warn{border-color:#ff5d5d;color:#ffd6d6}' +
     '.ms-win{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:16px}' +
     '.ms-win .p{width:min(400px,100%);box-sizing:border-box;background:#06142a;border:1px solid rgba(255,209,102,.6);border-radius:16px;padding:18px;' +
@@ -70,6 +74,33 @@
     if (!r || (r.height < 200 && r.bottom < innerHeight * 0.4)) { card.style.visibility = ''; clearInterval(settle); }
   }, 200);
 
+  // ---- controls page: only what this device uses, one screen at a time (no scrolling)
+  var help = document.getElementById('help');
+  if (help) (function () {
+    var panel = help.querySelector('.panel'), rows = [].slice.call(help.querySelectorAll('tr')), body = rows.slice(1), page = 0, pages = [];
+    var more = document.createElement('button'); more.className = 'ms-pages'; more.type = 'button'; panel.appendChild(more);
+    function paint() {
+      body.forEach(function (r) { r.style.display = pages[page].indexOf(r) >= 0 ? '' : 'none'; });
+      more.style.display = pages.length > 1 ? 'block' : 'none';
+      more.textContent = 'More ' + (page + 1) + ' / ' + pages.length;
+    }
+    function layout() {
+      var narrow = touch && innerWidth <= 640;
+      rows.forEach(function (r) { [1, 2].forEach(function (i) { r.children[i].style.display = narrow ? 'none' : ''; }); });
+      var use = body.filter(function (r) { r.style.display = ''; return !narrow || r.children[3].textContent.trim() !== '-'; });
+      body.forEach(function (r) { if (use.indexOf(r) < 0) r.style.display = 'none'; });
+      more.style.display = 'block'; more.textContent = 'More';
+      var room = innerHeight - 32 - (panel.scrollHeight - use.reduce(function (n, r) { return n + r.offsetHeight; }, 0)) - 6, h = 0;
+      pages = [[]];
+      use.forEach(function (r) { var k = r.offsetHeight; if (h + k > room && pages[pages.length - 1].length) { pages.push([]); h = 0; } pages[pages.length - 1].push(r); h += k; });
+      page = 0; paint();
+    }
+    more.addEventListener('click', function () { page = (page + 1) % pages.length; paint(); });
+    var open = false;
+    new MutationObserver(function () { var on = help.style.display !== 'none'; if (on && !open) layout(); open = on; }).observe(help, { attributes: true, attributeFilter: ['style'] });
+    addEventListener('resize', function () { if (open) layout(); });
+  })();
+
   // ---- in flight: progress chip, coaching line, results panel
   var chip = document.createElement('div'); chip.className = 'ms-chip'; document.body.appendChild(chip);
   var coachEl = document.createElement('div'); coachEl.className = 'ms-coach'; coachEl.setAttribute('role', 'status'); document.body.appendChild(coachEl);
@@ -86,7 +117,9 @@
   function paintChip() { chip.textContent = '🎯 ' + kills + ' / ' + GOAL; chip.style.display = flying && !won ? 'block' : 'none'; }
 
   // touch wording when the game's touch buttons are on screen (Stratos #55: phones never see keyboard keys)
-  function touchOn() { var l = document.querySelector('.touch-layer'); return l ? l.style.display === 'block' : touch; }
+  // (the buttons are hidden while a pilot comes down: keep the last answer from flight, not "keyboard")
+  var lastTouch = touch;
+  function touchOn() { var l = document.querySelector('.touch-layer'), down = document.getElementById('down'); if (l && flying && !(down && down.style.display !== 'none')) lastTouch = l.style.display === 'block'; return lastTouch; }
   var TT = {
     fly: 'Drag the stick (bottom left) to fly: pull down to climb, push up to dive, left / right to roll.',
     fire: 'Now fire: tap BOMB to drop a bomb (AGM fires a missile at the ground).',

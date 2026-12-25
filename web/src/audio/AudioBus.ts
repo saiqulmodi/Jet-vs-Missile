@@ -7,8 +7,15 @@ class Bus {
   ctx: AudioContext | null = null;
   out: GainNode | null = null;
   private listeners: Listener[] = [];
+  /** the mute button (index.html #mute-btn); remembered on this device */
+  muted = false;
 
   constructor() {
+    try {
+      this.muted = localStorage.getItem('fighter-mute-v1') === '1';
+    } catch {
+      /* storage blocked */
+    }
     const start = (): void => {
       if (this.ctx) {
         if (this.ctx.state === 'suspended') void this.ctx.resume();
@@ -17,7 +24,7 @@ class Bus {
       if (!window.AudioContext) return;
       const ctx = new AudioContext();
       const out = ctx.createGain();
-      out.gain.value = 0.9;
+      out.gain.value = this.muted ? 0 : 0.9;
       out.connect(ctx.destination);
       this.ctx = ctx;
       this.out = out;
@@ -25,6 +32,16 @@ class Bus {
     };
     window.addEventListener('keydown', start);
     window.addEventListener('pointerdown', start);
+  }
+
+  setMuted(on: boolean): void {
+    this.muted = on;
+    if (this.out) this.out.gain.value = on ? 0 : 0.9;
+    try {
+      localStorage.setItem('fighter-mute-v1', on ? '1' : '0');
+    } catch {
+      /* storage blocked */
+    }
   }
 
   /** Run `fn` once the context exists (now, or after the first gesture). */

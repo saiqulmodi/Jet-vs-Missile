@@ -206,6 +206,31 @@ button { background: var(--hud); color: #001520; border: 0; border-radius: 6px; 
   .touch-btn.rtb      { right: 8px;   bottom: 272px; }
   .hud-bl { left: 8px; bottom: 196px; padding: 4px 8px; font-size: 11px; }
   .hud-bl .hud-mid { font-size: 13px; }
-  .hud-bl .hud-cm-bar { width: 44px; }
+  .hud-bl .hud-cm-bar { width: 34px; }
   .hud-log { right: 8px; bottom: 336px; font-size: 11px; }
+}
+
+/* Mute button (25-Dec-2026): top left on the home screen, under the flight-path picture in flight */
+#mute-btn { position: fixed; left: 10px; top: 10px; z-index: 21; width: 44px; height: 44px; padding: 0; font-size: 20px; line-height: 1; border-radius: 12px;
+  background: rgba(2, 8, 20, 0.7); border: 1px solid rgba(0, 230, 255, 0.45); color: #fff; }
+#start[style*='none'] ~ #mute-btn { top: calc(min(200px, max(130px, 15vw)) * 0.72 + 18px); }
+#help { z-index: 25; }
+#help .panel { background: rgba(6, 14, 28, 0.97); }
+#help .icon-btn { width: 44px; height: 44px; right: 6px; top: 4px; }
+
+/* Phone held upright, top half (25-Dec-2026): map and path picture share the top strip with the heading between them;
+   LV-, LV+, sound, NIGHT and JET make one row; the speed and altitude boxes come under it. Nothing overlaps. */
+@media (max-width: 640px) and (orientation: portrait) {
+  .minimap { width: 132px; height: 48px; top: 10px; right: 10px; }
+  .hud-top { top: 6px; width: 104px; left: calc(50% - 14px); }
+  .hud-hdg { font-size: 13px; margin-bottom: 1px; }
+  .hud-top .hud-small { font-size: 9px; letter-spacing: 0; margin-top: 0; white-space: nowrap; }
+  .hud-hp-bar { width: 84px; }
+  .touch-btn.lvdown, .touch-btn.lvup, .touch-btn.night, .touch-btn.jet { top: 92px; width: 48px; height: 44px; border-radius: 14px; font-size: 11px; }
+  .touch-btn.lvdown { left: 10px; } .touch-btn.lvup { left: 64px; }
+  .touch-btn.jet { right: 10px; } .touch-btn.night { right: 64px; }
+  #start[style*='none'] ~ #mute-btn { left: 50%; top: 92px; transform: translateX(-50%); }
+  .hud-left, .hud-right { top: 142px; }
+  .hud-warn { top: 206px; font-size: 18px; } .hud-caution { top: 230px; font-size: 16px; } .hud-advice { top: 252px; }
+  .caption { top: 142px; background: rgba(2, 8, 20, 0.9); width: 92vw; }
 }

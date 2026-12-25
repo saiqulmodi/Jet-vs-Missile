@@ -92,8 +92,8 @@ function screenLayout(W: number, H: number, compact: boolean, color: string): La
     compact,
     outline: true,
     clip: { x: W / 2 - cw / 2, y: cy - ch / 2, w: cw, h: ch },
-    tapeLX: W / 2 - cw / 2 - font * 3.2,
-    tapeRX: W / 2 + cw / 2 + font * 3.2,
+    tapeLX: Math.max(font * 2.3 + 4, W / 2 - cw / 2 - font * 3.2), // the value box stays on a narrow screen
+    tapeRX: Math.min(W - font * 2.3 - 4, W / 2 + cw / 2 + font * 3.2),
     tapeHalf: ch * 0.34,
     midY: cy,
     headY: cy - ch / 2 - font * 0.4,
@@ -335,7 +335,8 @@ function drawFighterHud(ctx: CanvasRenderingContext2D, L: Layout, d: HudData, P:
   const big = font * 1.25;
   ctx.textAlign = 'center';
   ctx.font = `bold ${font}px monospace`;
-  ctx.fillText(`${d.gLoad.toFixed(1)}G`, lx, midY - L.tapeHalf - big * 1.4);
+  const phone = L.compact && W <= 640; // G and Mach are in the status boxes there; drawn twice they sat on top of them
+  if (!phone) ctx.fillText(`${d.gLoad.toFixed(1)}G`, lx, midY - L.tapeHalf - big * 1.4);
   if (!L.compact) {
     ctx.fillText(`MAX ${d.maxG.toFixed(1)}`, lx, midY - L.tapeHalf - big * 0.4);
     ctx.fillText(`M ${d.mach.toFixed(2)}`, lx, midY + L.tapeHalf + big * 0.9);
@@ -343,7 +344,7 @@ function drawFighterHud(ctx: CanvasRenderingContext2D, L: Layout, d: HudData, P:
     ctx.fillText(d.isAfterburner ? 'AB' : `${Math.round(d.power)}%`, rx, midY - L.tapeHalf - big * 0.4);
     const vs = Math.round(d.vsiFpm / 10) * 10;
     ctx.fillText(`${vs > 0 ? '+' : ''}${vs}`, rx, midY + L.tapeHalf + big * 0.9);
-  } else {
+  } else if (!phone) {
     ctx.fillText(`M ${d.mach.toFixed(2)}`, lx, midY + L.tapeHalf + big * 0.9);
   }
 
