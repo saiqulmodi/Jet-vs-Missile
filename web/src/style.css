@@ -317,3 +317,27 @@ button { background: var(--hud); color: #001520; border: 0; border-radius: 6px; 
 }
 @media (min-width: 641px) and (max-width: 940px) and (min-height: 501px) { .touch-on .hud-log { bottom: 140px; } }
 @media (min-width: 641px) and (max-width: 760px) and (min-height: 501px) { .touch-on .minimap { width: 168px; height: 60px; } }
+
+/* Narrow upright phone, up to 371 px (26-Dec-2026): the grid takes what the stick leaves (buttons 44 px or more), a smaller
+   map makes room for the heading. */
+@media (max-width: 371px) and (orientation: portrait) {
+  :root { --p: calc((100vw - 174px) / 3); }
+  .stick-base { left: 4px; }
+  .touch-btn.thr-down, .touch-btn.flare, .touch-btn.ab, .touch-btn.thr-up, .touch-btn.chaff, .touch-btn.ecm, .touch-btn.agm, .touch-btn.bomb, .touch-btn.aam, .touch-btn.aero, .touch-btn.mnv, .touch-btn.sam, .touch-btn.rtb { width: calc(var(--p) - 4px); height: calc(var(--p) - 4px); }
+  .touch-btn.thr-down { right: calc(4px + 2 * var(--p)); bottom: calc(16px + 0 * var(--p)); }
+  .touch-btn.flare { right: calc(4px + 1 * var(--p)); bottom: calc(16px + 0 * var(--p)); }
+  .touch-btn.ab { right: calc(4px + 0 * var(--p)); bottom: calc(16px + 0 * var(--p)); }
+  .touch-btn.thr-up { right: calc(4px + 2 * var(--p)); bottom: calc(16px + 1 * var(--p)); }
+  .touch-btn.chaff { right: calc(4px + 1 * var(--p)); bottom: calc(16px + 1 * var(--p)); }
+  .touch-btn.ecm { right: calc(4px + 0 * var(--p)); bottom: calc(16px + 1 * var(--p)); }
+  .touch-btn.agm { right: calc(4px + 2 * var(--p)); bottom: calc(16px + 2 * var(--p)); }
+  .touch-btn.bomb { right: calc(4px + 1 * var(--p)); bottom: calc(16px + 2 * var(--p)); }
+  .touch-btn.aam { right: calc(4px + 0 * var(--p)); bottom: calc(16px + 2 * var(--p)); }
+  .touch-btn.aero { right: calc(4px + 2 * var(--p)); bottom: calc(16px + 3 * var(--p)); }
+  .touch-btn.mnv { right: calc(4px + 1 * var(--p)); bottom: calc(16px + 3 * var(--p)); }
+  .touch-btn.sam { right: calc(4px + 0 * var(--p)); bottom: calc(16px + 3 * var(--p)); }
+  .touch-btn.rtb { right: calc(4px + 0 * var(--p)); bottom: calc(16px + 4 * var(--p)); }
+  .minimap { width: 96px; height: 35px; }
+  .hud-top { left: calc(50% + 4px); width: 96px; }
+  .hud-log { bottom: calc(24px + 5 * var(--p)); }
+}

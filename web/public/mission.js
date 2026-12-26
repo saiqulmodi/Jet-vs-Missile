@@ -49,6 +49,7 @@
     '.ms-coach,#down:not([style*="none"])~.ms-coach{max-width:calc(100% - 32px - 6 * (var(--b) + 5px));font-size:13px;padding:6px 10px}' +
     '.ms-coach{top:84px}#down:not([style*="none"])~.ms-coach{top:166px}#down:not([style*="none"])~.ms-chip{display:none!important}' +
     '#start .intro-play{width:112px;height:58px;bottom:34px}}' +
+    '@media (max-width:371px) and (orientation:portrait){.ms-chip{left:calc(50% + 4px)}}' +
     // tablet or touch laptop: the hint stays between the LV buttons and the altitude box
     '@media (min-width:641px) and (min-height:501px){.touch-on .ms-coach{max-width:min(560px,calc(100% - 380px))}}' +
     '#help .ms-pages{display:block;margin:10px auto 0;min-height:44px}' +
