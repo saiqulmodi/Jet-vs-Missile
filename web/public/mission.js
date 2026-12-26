@@ -44,6 +44,11 @@
     '@media (max-width:640px) and (orientation:portrait){.ms-chip{top:58px;left:calc(50% - 14px);padding:2px 10px}.ms-coach{top:204px;width:calc(100% - 20px)}}' +
     // while a pilot comes down: the hint goes under the crash caption, the counter makes way for it
     '@media (max-width:640px){.caption h2{font-size:17px!important}#down:not([style*="none"])~.ms-coach{top:262px}}@media (min-width:641px){#down:not([style*="none"])~.ms-chip{display:none!important}#down:not([style*="none"])~.ms-coach{top:142px}}' +
+    // phone turned sideways: goal under the heading, hints between the stick and the buttons
+    '@media (orientation:landscape) and (max-height:500px){.ms-chip{top:54px;padding:1px 10px;font-size:13px}' +
+    '.ms-coach,#down:not([style*="none"])~.ms-coach{max-width:calc(100% - 32px - 6 * (var(--b) + 5px));font-size:13px;padding:6px 10px}' +
+    '.ms-coach{top:84px}#down:not([style*="none"])~.ms-coach{top:166px}#down:not([style*="none"])~.ms-chip{display:none!important}' +
+    '#start .intro-play{width:112px;height:58px;bottom:34px}}' +
     '#help .ms-pages{display:block;margin:10px auto 0;min-height:44px}' +
     '.ms-coach.warn{border-color:#ff5d5d;color:#ffd6d6}' +
     '.ms-win{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.6);padding:16px}' +

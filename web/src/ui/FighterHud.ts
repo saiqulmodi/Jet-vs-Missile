@@ -80,9 +80,17 @@ const flash = (nowMs: number, hz = 2): boolean => Math.floor((nowMs / 1000) * hz
 
 function screenLayout(W: number, H: number, compact: boolean, color: string): Layout {
   const font = Math.round(Math.max(11, Math.min(16, H / 58)));
-  const cw = Math.min(W * (compact ? 0.62 : 0.5), H * (compact ? 0.9 : 0.8));
+  let cw = Math.min(W * (compact ? 0.62 : 0.5), H * (compact ? 0.9 : 0.8));
+  // phone turned sideways: the value boxes stay left of the button grid (style.css, same button size)
+  const side = compact && W > H && H <= 500;
+  let reach = cw / 2 + font * 3.2;
+  if (side) {
+    const btn = Math.max(44, Math.min(58, (H - 76) / 5 - 5));
+    reach = Math.min(reach, W / 2 - (3 * (btn + 5) + 16) - font * 2.3);
+    cw = Math.min(cw, 2 * (reach - font * 2.3 - 4));
+  }
   const ch = H * (compact ? 0.5 : 0.58);
-  const cy = H * (compact ? 0.42 : 0.5); // a little low: the game's HP bar and tag sit at the top centre
+  const cy = H * (compact && !side ? 0.42 : 0.5); // a little low: the game's HP bar and tag sit at the top centre
   return {
     W,
     H,
@@ -92,8 +100,8 @@ function screenLayout(W: number, H: number, compact: boolean, color: string): La
     compact,
     outline: true,
     clip: { x: W / 2 - cw / 2, y: cy - ch / 2, w: cw, h: ch },
-    tapeLX: Math.max(font * 2.3 + 4, W / 2 - cw / 2 - font * 3.2), // the value box stays on a narrow screen
-    tapeRX: Math.min(W - font * 2.3 - 4, W / 2 + cw / 2 + font * 3.2),
+    tapeLX: Math.max(font * 2.3 + 4, W / 2 - reach), // the value box stays on a narrow screen
+    tapeRX: Math.min(W - font * 2.3 - 4, W / 2 + reach),
     tapeHalf: ch * 0.34,
     midY: cy,
     headY: cy - ch / 2 - font * 0.4,
@@ -335,7 +343,7 @@ function drawFighterHud(ctx: CanvasRenderingContext2D, L: Layout, d: HudData, P:
   const big = font * 1.25;
   ctx.textAlign = 'center';
   ctx.font = `bold ${font}px monospace`;
-  const phone = L.compact && W <= 640; // G and Mach are in the status boxes there; drawn twice they sat on top of them
+  const phone = L.compact && (W <= 640 || (W > L.H && L.H <= 500)); // G and Mach are in the status boxes there; drawn twice they sat on top of them
   if (!phone) ctx.fillText(`${d.gLoad.toFixed(1)}G`, lx, midY - L.tapeHalf - big * 1.4);
   if (!L.compact) {
     ctx.fillText(`MAX ${d.maxG.toFixed(1)}`, lx, midY - L.tapeHalf - big * 0.4);

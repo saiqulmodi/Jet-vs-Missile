@@ -1,6 +1,6 @@
 // Offline play: the game is cached the first time it loads, then it opens without a network.
 // Cache-first for the game's own files; a new version replaces the old cache.
-const CACHE = 'fighter-v12'; // v12: the game script is saved on the first visit, and a failed load is tried again (25-Dec); v11: mute button, phone top half with nothing overlapping, controls page without scrolling (25-Dec); v9: Stratos Resume, continue the war where you left it (18-Nov); v8: built from source with manoeuvres, return to base, landing, pilot G (17-Nov); v7: first-flight tutorial, touch hints, no FPS (17-Nov); v6: war goal, coaching, results panel + Stratos Coins (16-Nov); v3: world to the horizon, streamlined jet, new emblem + icons (01-Nov)
+const CACHE = 'fighter-v13'; // v13: phone turned sideways, nothing overlaps (26-Dec); v12: the game script is saved on the first visit, and a failed load is tried again (25-Dec); v11: mute button, phone top half with nothing overlapping, controls page without scrolling (25-Dec); v9: Stratos Resume, continue the war where you left it (18-Nov); v8: built from source with manoeuvres, return to base, landing, pilot G (17-Nov); v7: first-flight tutorial, touch hints, no FPS (17-Nov); v6: war goal, coaching, results panel + Stratos Coins (16-Nov); v3: world to the horizon, streamlined jet, new emblem + icons (01-Nov)
 
 self.addEventListener('install', (e) => {
   // the page itself, and every script and style it names: the first visit already works offline and after a reload

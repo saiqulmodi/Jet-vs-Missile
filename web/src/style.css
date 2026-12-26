@@ -234,3 +234,52 @@ button { background: var(--hud); color: #001520; border: 0; border-radius: 6px; 
   .hud-warn { top: 206px; font-size: 18px; } .hud-caution { top: 230px; font-size: 16px; } .hud-advice { top: 252px; }
   .caption { top: 142px; background: rgba(2, 8, 20, 0.9); width: 92vw; }
 }
+
+/* Phone turned sideways (26-Dec-2026): top strip = path picture, speed, heading, altitude, map; LV-, LV+ and sound in one
+   row under the picture, the stick below them; every other button in a 3 x 5 grid on the right, sized to the height;
+   status panel beside the stick. Nothing overlaps from 568 x 320 up. FighterHud.ts uses the same button size. */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --b: clamp(44px, calc((100vh - 76px) / 5 - 5px), 58px); }
+  .minimap { width: 132px; height: 48px; top: 8px; right: 8px; }
+  .hud-top { top: 4px; width: 116px; }
+  .hud-hdg { font-size: 13px; margin-bottom: 1px; }
+  .hud-top .hud-small { font-size: 9px; letter-spacing: 0; margin-top: 0; white-space: nowrap; }
+  .hud-hp-bar { width: 84px; }
+  .hud-left, .hud-right { top: 8px; min-width: 84px; padding: 3px 6px; white-space: nowrap; }
+  .hud-left { left: auto; right: calc(50% + 60px); }
+  .hud-right { right: auto; left: calc(50% + 60px); }
+  .hud-left .hud-big, .hud-right .hud-big { font-size: 15px; }
+  .hud-left .hud-small, .hud-right .hud-small { font-size: 10px; }
+  .hud-warn { top: calc(25% + 18px); font-size: 16px; } .hud-caution { top: calc(25% + 38px); font-size: 14px; } .hud-advice { top: calc(25% + 56px); font-size: 11px; }
+  .stick-base { left: 8px; bottom: 8px; }
+  .touch-btn { width: var(--b) !important; height: var(--b) !important; font-size: 11px !important; left: auto; top: auto !important; }
+  .touch-btn.thr-down { right: calc(8px + 2 * (var(--b) + 5px)); bottom: calc(8px + 0 * (var(--b) + 5px)); }
+  .touch-btn.flare { right: calc(8px + 1 * (var(--b) + 5px)); bottom: calc(8px + 0 * (var(--b) + 5px)); }
+  .touch-btn.ab { right: calc(8px + 0 * (var(--b) + 5px)); bottom: calc(8px + 0 * (var(--b) + 5px)); }
+  .touch-btn.thr-up { right: calc(8px + 2 * (var(--b) + 5px)); bottom: calc(8px + 1 * (var(--b) + 5px)); }
+  .touch-btn.chaff { right: calc(8px + 1 * (var(--b) + 5px)); bottom: calc(8px + 1 * (var(--b) + 5px)); }
+  .touch-btn.ecm { right: calc(8px + 0 * (var(--b) + 5px)); bottom: calc(8px + 1 * (var(--b) + 5px)); }
+  .touch-btn.agm { right: calc(8px + 2 * (var(--b) + 5px)); bottom: calc(8px + 2 * (var(--b) + 5px)); }
+  .touch-btn.bomb { right: calc(8px + 1 * (var(--b) + 5px)); bottom: calc(8px + 2 * (var(--b) + 5px)); }
+  .touch-btn.aam { right: calc(8px + 0 * (var(--b) + 5px)); bottom: calc(8px + 2 * (var(--b) + 5px)); }
+  .touch-btn.aero { right: calc(8px + 2 * (var(--b) + 5px)); bottom: calc(8px + 3 * (var(--b) + 5px)); }
+  .touch-btn.mnv { right: calc(8px + 1 * (var(--b) + 5px)); bottom: calc(8px + 3 * (var(--b) + 5px)); }
+  .touch-btn.sam { right: calc(8px + 0 * (var(--b) + 5px)); bottom: calc(8px + 3 * (var(--b) + 5px)); }
+  .touch-btn.night { right: calc(8px + 2 * (var(--b) + 5px)); bottom: calc(8px + 4 * (var(--b) + 5px)); }
+  .touch-btn.jet { right: calc(8px + 1 * (var(--b) + 5px)); bottom: calc(8px + 4 * (var(--b) + 5px)); }
+  .touch-btn.rtb { right: calc(8px + 0 * (var(--b) + 5px)); bottom: calc(8px + 4 * (var(--b) + 5px)); }
+  .touch-btn.lvdown, .touch-btn.lvup { top: 90px !important; width: 46px !important; height: 44px !important; border-radius: 14px; }
+  .touch-btn.lvdown { left: 10px; } .touch-btn.lvup { left: 61px; }
+  #start[style*='none'] ~ #mute-btn { left: 112px; top: 90px; }
+  .hud-bl { left: 182px; bottom: 8px; padding: 4px 8px; font-size: 11px; min-width: 0; }
+  .hud-bl .hud-mid { font-size: 13px; } .hud-bl .hud-small { font-size: 11px; } .hud-bl .hud-cm { margin-top: 1px; }
+  .hud-bl .hud-cm-bar { width: 34px; }
+  .hud-log { right: calc(16px + 3 * (var(--b) + 5px)); bottom: 8px; font-size: 11px; }
+  .caption { top: 84px; padding: 6px 14px; background: rgba(2, 8, 20, 0.9); max-width: calc(100vw - 32px - 6 * (var(--b) + 5px)); }
+  .caption h2 { font-size: 14px !important; letter-spacing: 1px; margin: 0 0 2px; }
+  .caption #down-hint { font-size: 12px; line-height: 1.25; min-height: 0; margin: 0; }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 740px) {
+  .minimap { width: 110px; height: 40px; }
+  .hud-log { bottom: 100px; font-size: 10px; }
+}

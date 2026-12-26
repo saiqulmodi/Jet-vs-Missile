@@ -52,7 +52,7 @@ export class PathMini {
   private place(): void {
     const full = performance.now() < this.fullUntil;
     const W = window.innerWidth;
-    const w = full ? W : W <= 640 ? 104 : Math.round(Math.max(130, Math.min(200, W * 0.15)));
+    const w = full ? W : W <= 640 || (W > window.innerHeight && window.innerHeight <= 500) ? 104 : Math.round(Math.max(130, Math.min(200, W * 0.15)));
     const h = full ? window.innerHeight : Math.round(w * 0.72);
     const st = this.canvas.style;
     st.left = full ? '0px' : '10px';
