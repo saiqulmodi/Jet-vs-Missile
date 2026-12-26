@@ -89,8 +89,17 @@ function screenLayout(W: number, H: number, compact: boolean, color: string): La
     reach = Math.min(reach, W / 2 - (3 * (btn + 5) + 16) - font * 2.3);
     cw = Math.min(cw, 2 * (reach - font * 2.3 - 4));
   }
-  const ch = H * (compact ? 0.5 : 0.58);
-  const cy = H * (compact && !side ? 0.42 : 0.5); // a little low: the game's HP bar and tag sit at the top centre
+  // tablet or touch laptop with the buttons showing (style.css, body.touch-on): stay left of the grid, or above it upright
+  const big = W > 640 && H > 500 && document.body.classList.contains('touch-on');
+  const grid = Math.max(48, Math.min(68, (H - 218) / 5 - 6)) + 6;
+  const upright = big && H >= W;
+  if (big) {
+    // left of the grid on its side; clear of the speed box (135 px) when upright
+    reach = Math.min(reach, W / 2 - (upright ? 135 : 3 * grid + 20) - font * 2.6);
+    cw = Math.min(cw, 2 * (reach - font * 3.2));
+  }
+  const cy = H * (upright ? 0.4 : compact && !side ? 0.42 : 0.5); // a little low: the game's HP bar and tag sit at the top centre
+  const ch = Math.min(H * (compact ? 0.5 : 0.58), upright ? 2 * (cy - 140) : H); // upright: the heading tape under the goal
   return {
     W,
     H,
@@ -102,7 +111,7 @@ function screenLayout(W: number, H: number, compact: boolean, color: string): La
     clip: { x: W / 2 - cw / 2, y: cy - ch / 2, w: cw, h: ch },
     tapeLX: Math.max(font * 2.3 + 4, W / 2 - reach), // the value box stays on a narrow screen
     tapeRX: Math.min(W - font * 2.3 - 4, W / 2 + reach),
-    tapeHalf: ch * 0.34,
+    tapeHalf: upright ? Math.min(ch * 0.34, H - 5 * grid - 12 - font * 3 - cy) : ch * 0.34,
     midY: cy,
     headY: cy - ch / 2 - font * 0.4,
     mnvY: cy + ch / 2 + font * 1.6, // under the bank scale (the top centre holds the game's HP bar)

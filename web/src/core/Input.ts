@@ -298,11 +298,17 @@ export class Input {
 
   setTouchVisible(playing: boolean): void {
     this.playing = playing;
-    this.touchLayer.style.display = this.touchMode && playing ? 'block' : 'none';
+    this.layerOn(this.touchMode && playing);
   }
 
   private showTouch(on: boolean): void {
-    if (!on) this.touchLayer.style.display = 'none';
+    if (!on) this.layerOn(false);
+  }
+
+  /** the class lets style.css and FighterHud.ts make room for the buttons on tablets and touch laptops */
+  private layerOn(on: boolean): void {
+    this.touchLayer.style.display = on ? 'block' : 'none';
+    document.body.classList.toggle('touch-on', on);
   }
 
   private buildTouch(root: HTMLElement): void {
@@ -388,7 +394,7 @@ export class Input {
     window.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'touch') {
         this.touchMode = true;
-        if (this.playing) this.touchLayer.style.display = 'block'; // a finger brings the touch controls back
+        if (this.playing) this.layerOn(true); // a finger brings the touch controls back
       }
     });
   }
